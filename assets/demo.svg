@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="'SF Mono','DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="14">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1f2a"/>
+      <stop offset="1" stop-color="#12151e"/>
+    </linearGradient>
+  </defs>
+  <rect width="760" height="470" rx="12" fill="url(#bg)"/>
+  <!-- title bar -->
+  <rect width="760" height="38" rx="12" fill="#252a38"/>
+  <rect y="20" width="760" height="18" fill="#252a38"/>
+  <circle cx="22" cy="19" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="19" r="6" fill="#ffbd2e"/>
+  <circle cx="66" cy="19" r="6" fill="#27c93f"/>
+  <text x="380" y="24" text-anchor="middle" fill="#8b93a7" font-size="12">retrywise — npx retrywise</text>
+
+  <text xml:space="preserve" fill="#e6e9f0">
+    <tspan x="22" y="72"><tspan fill="#27c93f">$</tspan> <tspan fill="#9fd0ff">echo</tspan> '{"status":429,"headers":{"retry-after":"2"}}' | <tspan fill="#9fd0ff">npx retrywise</tspan> --attempt 1</tspan>
+    <tspan x="22" y="98"  fill="#8b93a7">category   : </tspan><tspan fill="#ffd479">rate_limit</tspan>
+    <tspan x="22" y="118" fill="#8b93a7">provider   : </tspan><tspan fill="#e6e9f0">unknown</tspan>
+    <tspan x="22" y="138" fill="#8b93a7">status     : </tspan><tspan fill="#e6e9f0">429</tspan>
+    <tspan x="22" y="158" fill="#8b93a7">decision   : </tspan><tspan fill="#27c93f">↻ retryable</tspan>
+    <tspan x="22" y="178" fill="#8b93a7">reason     : </tspan><tspan fill="#e6e9f0">Rate or quota limit hit. (HTTP 429)</tspan>
+    <tspan x="22" y="198" fill="#8b93a7">retry-after: </tspan><tspan fill="#9fd0ff">2000ms (from headers)</tspan>
+    <tspan x="22" y="222" fill="#27c93f">→ retry attempt 1 after 2000ms</tspan>
+
+    <tspan x="22" y="262"><tspan fill="#27c93f">$</tspan> <tspan fill="#9fd0ff">npx retrywise</tspan> --status 401</tspan>
+    <tspan x="22" y="288" fill="#8b93a7">category   : </tspan><tspan fill="#ff8f8f">authentication</tspan>
+    <tspan x="22" y="308" fill="#8b93a7">decision   : </tspan><tspan fill="#ff8f8f">✗ permanent</tspan>
+    <tspan x="22" y="328" fill="#8b93a7">reason     : </tspan><tspan fill="#e6e9f0">Invalid or missing API key. (HTTP 401)</tspan>
+    <tspan x="22" y="348" fill="#5b6275">(exit 1 — don't waste a retry on this)</tspan>
+
+    <tspan x="22" y="392"><tspan fill="#27c93f">$</tspan> <tspan fill="#5b6275"># in code:</tspan></tspan>
+    <tspan x="22" y="416" fill="#c9a0ff">await</tspan><tspan fill="#e6e9f0"> withRetry(() </tspan><tspan fill="#c9a0ff">=&gt;</tspan><tspan fill="#e6e9f0"> openai.chat.completions.create(req))</tspan>
+    <tspan x="22" y="440" fill="#5b6275">// classifies, waits the right amount, gives up on permanent errors</tspan>
+  </text>
+</svg>

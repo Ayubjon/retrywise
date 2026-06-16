@@ -1,0 +1,43 @@
+{
+  "name": "retrywise",
+  "version": "1.0.0",
+  "description": "Classify OpenAI / Anthropic LLM API errors and compute the right retry & backoff decision. Zero dependencies.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "bin": {
+    "retrywise": "bin/retrywise.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "llm",
+    "openai",
+    "anthropic",
+    "retry",
+    "backoff",
+    "rate-limit",
+    "exponential-backoff",
+    "error-handling",
+    "resilience",
+    "ai"
+  ],
+  "license": "MIT",
+  "author": "Ayubjon",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ayubjon/retrywise.git"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

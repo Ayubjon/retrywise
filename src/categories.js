@@ -5,9 +5,9 @@
 
 export const CATEGORIES = Object.freeze({
   // Transient — retrying (after a wait) is the right move.
-  rate_limit: { retryable: true, description: 'Rate or quota limit hit (HTTP 429).' },
+  rate_limit: { retryable: true, description: 'Rate or quota limit hit.' },
   overloaded: { retryable: true, description: 'Provider temporarily overloaded.' },
-  server_error: { retryable: true, description: 'Server-side error (HTTP 5xx).' },
+  server_error: { retryable: true, description: 'Server-side error.' },
   timeout: { retryable: true, description: 'Request timed out.' },
   network: { retryable: true, description: 'Connection / network failure.' },
 
